@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gia Sư AI Toán 10 (CT 2018) - Ôn Tập & Sửa Lỗi Tại Nhà</title>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --danger: #e53935;
+            --danger-dark: #c62828;
+            --bg: #f0f4f8;
+            --card: #ffffff;
+            --border: #d0d7de;
+            --text: #1f2328;
+            --muted: #57606a;
+            --soft-blue: #f8fbff;
+            --soft-pad: #f6f8fa;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: "Times New Roman", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+            line-height: 1.5;
+        }
+        .box {
+            max-width: 780px;
+            margin: auto;
+            background: var(--card);
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+        h2 {
+            text-align: center;
+            color: var(--primary);
+            margin: 0 0 6px 0;
+            font-size: 22px;
+        }
+        .sub-header {
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+        textarea { resize: vertical; }
+        .target-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            padding: 8px 12px;
+            background: var(--soft-pad);
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .target-bar label {
+            margin: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            font-weight: normal;
+        }
+        .mathtype-panel {
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fafbfc;
+            padding: 12px;
+        }
+        .mt-title {
+            font-weight: bold;
+            font-size: 14px;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .mt-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .mt-tab {
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--text);
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .mt-tab.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .mt-group {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+            gap: 6px;
+        }
+        .mt-group.active {
+            display: grid;
+        }
+        .sym-btn {
+            padding: 7px 6px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: var(--text);
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sym-btn:hover {
+            background: #e8f0fe;
+            border-color: var(--primary);
+        }
+        .preview-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #fff;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            min-height: 44px;
+            font-size: 15px;
+        }
+        .preview-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+        .btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        button.action-btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 13px 16px;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+        .btn-err { background: var(--danger); }
+        .btn-err:hover:not(:disabled) { background: var(--danger-dark); }
+        .btn-bas { background: var(--primary); }
+        .btn-bas:hover:not(:disabled) { background: var(--primary-dark); }
+        #out {
+            margin-top: 18px;
+            padding: 16px;
+            background: var(--soft-blue);
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+            display: none;
+            line-height: 1.65;
+            font-size: 15px;
+        }
+        .footer-note {
+            margin-top: 18px;
+            padding-top: 10px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 13px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .api-controls { margin-top: 8px; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; }
+        .api-controls label { margin-top: 5px; }
+        .test-btn { margin-top: 8px; width: 100%; padding: 10px; border: 0; border-radius: 7px; background: #0f766e; color: white; font-weight: bold; cursor: pointer; }
+        .api-status { margin-top: 8px; padding: 8px; border-radius: 6px; font-size: 14px; background: #eef2f7; word-break: break-word; }
+        .api-status.ok { background: #dcfce7; color: #166534; }
+        .api-status.err { background: #fee2e2; color: #991b1b; }
+        .save-key { display:flex !important; align-items:center; gap:8px; font-weight:normal !important; }
+        .save-key input { width:auto; }
+        .security-note { display:block; color:var(--muted); margin-top:8px; line-height:1.4; }
+        .result-error { color:#991b1b; background:#fff1f2; padding:10px; border-radius:7px; }
+        .result-meta { color:#64748b; font-size:12px; margin-top:10px; border-top:1px solid #dbeafe; padding-top:6px; }
+
+        @media (max-width: 600px) {
+            .box { padding: 15px; }
+            h2 { font-size: 19px; }
+            .mt-group { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>GIA SƯ AI TOÁN 10 (CT 2018) - ÔN TẬP &amp; SỬA LỖI TẠI NHÀ</h2>
+    <div class="sub-header">Hỗ trợ học sinh mất gốc kiến thức nền tảng &bull; Bàn phím công thức toán học &amp; hiển thị LaTeX bằng MathJax • Kết nối Gemini có kiểm tra lỗi</div>
+
+    <label for="apiKey">Mã khóa AI (Thầy/cô cung cấp):</label>
+    <input type="password" id="apiKey" placeholder="Dán mã Gemini API Key vào đây..." autocomplete="off" spellcheck="false">
+    <div class="api-controls">
+      <label for="model">Mô hình Gemini:</label>
+      <select id="model">
+        <option value="gemini-2.5-flash">Gemini 2.5 Flash (khuyến nghị)</option>
+        <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (nhanh, tiết kiệm quota)</option>
+        <option value="gemini-3.6-flash">Gemini 3.6 Flash</option>
+        <option value="gemini-3.5-flash">Gemini 3.5 Flash</option>
+      </select>
+      <button type="button" id="testApi" class="test-btn" onclick="testAPI()">Kiểm tra API Key / kết nối</button>
+      <div id="apiStatus" class="api-status" role="status">Chưa kiểm tra kết nối.</div>
+      <label class="save-key"><input type="checkbox" id="saveKey"> Lưu API Key trên thiết bị này</label>
+      <small class="security-note">API Key được gửi trực tiếp từ trình duyệt đến Google Gemini. Không chia sẻ file có chứa khóa; nếu dùng công khai cho học sinh, nên triển khai qua máy chủ riêng để bảo vệ khóa.</small>
+    </div>
+
+    <label for="topic">Chuyên đề Toán 10 (Chương trình GDPT 2018):</label>
+    <select id="topic">
+        <option value="Chương I: Mệnh đề và Tập hợp">Chương I: Mệnh đề và Tập hợp</option>
+        <option value="Chương II: Bất phương trình và Hệ bất phương trình bậc nhất hai ẩn">Chương II: Bất phương trình và Hệ bất phương trình bậc nhất hai ẩn</option>
+        <option value="Chương III: Hệ thức lượng trong tam giác">Chương III: Hệ thức lượng trong tam giác</option>
+        <option value="Chương IV: Vectơ">Chương IV: Vectơ</option>
+        <option value="Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm">Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm</option>
+        <option value="Chương VI: Hàm số, đồ thị và ứng dụng">Chương VI: Hàm số, đồ thị và ứng dụng</option>
+        <option value="Chương VII: Phương pháp tọa độ trong mặt phẳng">Chương VII: Phương pháp tọa độ trong mặt phẳng</option>
+        <option value="Chương VIII: Đại số tổ hợp">Chương VIII: Đại số tổ hợp</option>
+        <option value="Chương IX: Tính xác suất theo định nghĩa cổ điển">Chương IX: Tính xác suất theo định nghĩa cổ điển</option>
+    </select>
+
+    <label for="problem">Đề bài / Câu hỏi em đang làm:</label>
+    <textarea id="problem" rows="3" placeholder="Nhập đề bài hoặc bấm nút ký hiệu MathType 7.1 bên dưới để chèn công thức..."></textarea>
+
+    <label for="work">Bài làm của em (hoặc chỗ em đang vướng):</label>
+    <textarea id="work" rows="4" placeholder="Nhập các bước giải hoặc câu trả lời của em để thầy/cô AI kiểm tra lỗi sai..."></textarea>
+
+    <div class="target-bar">
+        <strong>Chèn công thức vào ô:</strong>
+        <label><input type="radio" name="targetField" value="problem"> Đề bài</label>
+        <label><input type="radio" name="targetField" value="work" checked> Bài làm của em</label>
+    </div>
+
+    <div class="mathtype-panel" aria-label="Bảng nhập công thức MathType 7.1">
+        <div class="mt-title">
+            <span>BẢNG KÝ HIỆU TOÁN HỌC CHUẨN MATHTYPE 7.1</span>
+            <span style="font-weight:normal; font-size:12px; color:#57606a;">Chạm để chèn ký hiệu; sửa nội dung trong ngoặc nhọn <code>{...}</code></span>
+        </div>
+        <div class="mt-tabs" role="tablist">
+            <button type="button" class="mt-tab active" onclick="switchTab(event, 'grp-algebra')">Đại số &amp; Hàm số</button>
+            <button type="button" class="mt-tab" onclick="switchTab(event, 'grp-sets')">Mệnh đề &amp; Tập hợp</button>
+            <button type="button" class="mt-tab" onclick="switchTab(event, 'grp-vector')">Vectơ &amp; Tọa độ</button>
+            <button type="button" class="mt-tab" onclick="switchTab(event, 'grp-trig')">Lượng giác &amp; Tam giác</button>
+            <button type="button" class="mt-tab" onclick="switchTab(event, 'grp-comb')">Tổ hợp &amp; Xác suất</button>
+            <button type="button" class="mt-tab" onclick="switchTab(event, 'grp-greek')">Hy Lạp &amp; Quan hệ</button>
+        </div>
+
+        <div id="grp-algebra" class="mt-group active">
+            <button type="button" class="sym-btn" onclick="insertSym('$\\frac{a}{b}$')">$\frac{a}{b}$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$x^{2}$')">$x^{2}$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$x_{1}$')">$x_{1}$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\sqrt{x}$')">$\sqrt{x}$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\sqrt[n]{x}$')">$\sqrt[n]{x}$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\vert{}x\vert{}$')">$\vert{}x\vert{}$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\pm$')">$\pm$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\mp$')">$\mp$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\times$')">$\times$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\cdot$')">$\cdot$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\div$')">$\div$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$f(x)$')">$f(x)$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\Delta$')">$\Delta$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$\\infty$')">$\infty$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$(a; b)$')">$(a;b)$</button>
+            <button type="button" class="sym-btn" onclick="insertSym('$[a; b]$')">$[a;b]$</button>
+        </div>
+
+        <div id="grp-
