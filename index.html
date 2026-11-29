@@ -1,34 +1,72 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1459a6">
 <title>Gia Sư AI Toán 10 – CT GDPT 2018</title>
 <script>
-window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},svg:{fontCache:'global'}};
+window.MathJax={
+  tex:{inlineMath:[['$','$'],['\\(','\\)']],displayMath:[['$$','$$'],['\\[','\\]']]},
+  svg:{fontCache:'global'}
+};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script defer src="https://unpkg.com/mathlive"></script>
 <style>
-:root{--blue:#1558a6;--blue2:#0d4383;--bg:#f2f6fb;--line:#d5deea;--ink:#172435;--muted:#5b6b7d;--red:#a32121;--green:#146c43}
-*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--bg);color:var(--ink);font:16px/1.55 "Times New Roman",serif}
-main{max-width:980px;margin:auto;background:white;padding:24px;border-radius:14px;box-shadow:0 5px 24px #18395b16}
-h1{text-align:center;color:var(--blue);font-size:25px;margin:0 0 5px}.sub{text-align:center;color:var(--muted);margin:0 0 20px;font-size:14px}
-label{display:block;font-weight:bold;margin:13px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:16px inherit;background:#fff;color:var(--ink)}
-textarea{resize:vertical;min-height:100px}.hint{font-size:13px;color:var(--muted);margin-top:5px}
-.panel{border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:14px;background:#fbfdff}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
-button{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:white;font-weight:bold;cursor:pointer;font-size:14px}
-button:hover{background:var(--blue2)}button:disabled{opacity:.55;cursor:wait}.secondary{background:#52657a}.danger{background:#a52a2a}.symtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.symtabs button{background:#e9f1fb;color:#174b85;border:1px solid #c7d8ec}.symtabs button.active{background:var(--blue);color:white}
-.symbols{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:7px}.symbols button{background:white;color:#172435;border:1px solid #cbd5e1;min-height:43px;font-size:16px}
-math-field{display:block;width:100%;min-height:58px;border:1px solid #b9c9dc;border-radius:8px;padding:10px;background:white;font-size:22px;margin:8px 0}
-#preview,.answer{background:#f8fbff;border:1px dashed #a8bdd5;border-radius:8px;padding:12px;min-height:48px;overflow-wrap:anywhere}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1;min-width:180px;padding:13px}
-#result{display:none;margin-top:18px;padding:16px;border-left:5px solid var(--blue);background:#f5f9ff;border-radius:8px;line-height:1.75}
-.status{padding:10px;border-radius:8px;background:#edf2f7;margin-top:8px;font-size:14px;overflow-wrap:anywhere}.status.ok{background:#e5f6ec;color:#145b36}.status.err{background:#fff0f0;color:#9b1c1c}
-.errdetail{white-space:pre-wrap;font-size:13px;background:#fff;border:1px solid #efcaca;padding:9px;border-radius:6px;margin-top:8px}
-footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
-@media(max-width:600px){body{padding:7px}main{padding:14px}h1{font-size:21px}.symbols{grid-template-columns:repeat(4,1fr)}}
+:root{
+  --blue:#1558a6;--blue2:#0d4383;--bg:#f2f6fb;--line:#d5deea;
+  --ink:#172435;--muted:#5b6b7d;--red:#a32121;--green:#146c43;--teal:#0f6b78
+}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--bg);color:var(--ink);font:16px/1.55 "Times New Roman",serif}
+main{max-width:980px;margin:auto;background:#fff;padding:24px;border-radius:14px;box-shadow:0 5px 24px #18395b16}
+h1{text-align:center;color:var(--blue);font-size:25px;margin:0 0 5px}
+h2{font-size:18px;color:var(--blue2);margin:0 0 8px}
+.sub{text-align:center;color:var(--muted);margin:0 0 20px;font-size:14px}
+label{display:block;font-weight:bold;margin:13px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:16px inherit;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:95px}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.panel{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px;background:#fbfdff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:170px}
+button{border:0;border-radius:8px;padding:10px 13px;background:var(--blue);color:#fff;font-weight:bold;cursor:pointer;font-size:14px}
+button:hover{background:var(--blue2)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.secondary{background:#52657a}
+.secondary:hover{background:#3f4f60}
+.danger{background:var(--red)}
+.danger:hover{background:#821818}
+.teal{background:var(--teal)}
+.teal:hover{background:#0b525c}
+.success{background:var(--green)}
+.success:hover{background:#0f5333}
+.symtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.symtabs button{background:#e9f1fb;color:#174b85;border:1px solid #c7d8ec}
+.symtabs button.active{background:var(--blue);color:#fff}
+.symbols{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:7px}
+.symbols button{background:#fff;color:#172435;border:1px solid #cbd5e1;min-height:43px;font-size:14px}
+math-field{display:block;width:100%;min-height:58px;border:1px solid #b9c9dc;border-radius:8px;padding:10px;background:#fff;font-size:22px;margin:8px 0}
+#preview{background:#f8fbff;border:1px dashed #a8bdd5;border-radius:8px;padding:12px;min-height:48px;overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1;min-width:170px;padding:12px}
+#result{display:none;margin-top:18px;padding:16px;border-left:5px solid var(--blue);background:#f5f9ff;border-radius:8px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.status{padding:10px 12px;border-radius:8px;background:#edf2f7;margin-top:8px;font-size:14px;overflow-wrap:anywhere;white-space:pre-line}
+.status.ok{background:#e5f6ec;color:#145b36}
+.status.err{background:#fff0f0;color:#9b1c1c}
+.practice-box{margin-top:12px;padding:12px;background:#f7fbfc;border:1px solid #cfe2e7;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:44px}
+.history-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.history-item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.history-meta{font-size:12px;color:var(--muted)}
+.history-snippet{font-size:14px;margin-top:3px;overflow-wrap:anywhere}
+.history-actions{display:flex;gap:6px}
+.history-actions button{padding:6px 10px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+@media(max-width:600px){
+  body{padding:7px}main{padding:14px}h1{font-size:21px}
+  .symbols{grid-template-columns:repeat(3,1fr)}
+}
 </style>
 </head>
 <body>
@@ -37,94 +75,472 @@ footer{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
 <p class="sub">Chương trình GDPT 2018 · Hướng dẫn từng bước · Nhận diện lỗi sai · Trình soạn thảo công thức kiểu MathType</p>
 
 <section class="panel">
-<label for="workerUrl">Địa chỉ máy chủ AI (Cloudflare Worker)</label>
-<input id="workerUrl" type="url" placeholder="https://ten-worker.ten-tai-khoan.workers.dev">
-<div class="hint">Thầy/cô cấu hình địa chỉ Worker một lần. Đây không phải API Key. Không nhập API Key Gemini tại trang học sinh.</div>
-<div class="row" style="margin-top:8px">
-<button id="checkBtn" type="button">Kiểm tra kết nối AI</button>
-<div id="status" class="status" role="status">Chưa kiểm tra kết nối.</div>
-</div>
+  <label for="workerUrl">Địa chỉ máy chủ AI (Cloudflare Worker)</label>
+  <input id="workerUrl" type="url" placeholder="https://ten-worker.ten-tai-khoan.workers.dev">
+  <div class="hint">Thầy/cô cấu hình địa chỉ Worker một lần. Đây không phải API Key. Không nhập API Key Gemini tại trang học sinh.</div>
+  <div class="row" style="margin-top:8px">
+    <button id="checkBtn" type="button">Kiểm tra kết nối AI</button>
+    <div id="status" class="status" role="status">Chưa kiểm tra kết nối.</div>
+  </div>
 </section>
 
 <label for="topic">Chuyên đề Toán 10</label>
 <select id="topic">
-<option>Chương I: Mệnh đề và Tập hợp</option>
-<option>Chương II: Bất phương trình và Hệ bất phương trình bậc nhất hai ẩn</option>
-<option>Chương III: Hệ thức lượng trong tam giác</option>
-<option>Chương IV: Vectơ</option>
-<option>Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm</option>
-<option>Chương VI: Hàm số, đồ thị và ứng dụng</option>
-<option>Chương VII: Phương pháp tọa độ trong mặt phẳng</option>
-<option>Chương VIII: Đại số tổ hợp</option>
-<option>Chương IX: Tính xác suất theo định nghĩa cổ điển</option>
+  <option>Chương I: Mệnh đề và Tập hợp</option>
+  <option>Chương II: Bất phương trình và Hệ bất phương trình bậc nhất hai ẩn</option>
+  <option>Chương III: Hệ thức lượng trong tam giác</option>
+  <option>Chương IV: Vectơ</option>
+  <option>Chương V: Các số đặc trưng của mẫu số liệu không ghép nhóm</option>
+  <option>Chương VI: Hàm số, đồ thị và ứng dụng</option>
+  <option>Chương VII: Phương pháp tọa độ trong mặt phẳng</option>
+  <option>Chương VIII: Đại số tổ hợp</option>
+  <option>Chương IX: Tính xác suất theo định nghĩa cổ điển</option>
 </select>
 
 <label for="problem">Đề bài / Câu hỏi</label>
 <textarea id="problem" placeholder="Nhập đề bài hoặc chèn công thức bằng trình soạn thảo bên dưới..."></textarea>
+
 <label for="work">Bài làm của em / Nội dung đang vướng</label>
 <textarea id="work" placeholder="Nhập các bước giải để Gia sư AI kiểm tra..."></textarea>
 
 <section class="panel">
-<strong>Trình soạn thảo công thức toán học</strong>
-<div class="hint">Nhập trực tiếp hoặc chọn mẫu cấu trúc. Công thức được chèn dưới dạng LaTeX tương thích MathJax/MathType.</div>
-<math-field id="mathEditor" virtual-keyboard-mode="manual" smart-mode="true" placeholder="Nhập công thức tại đây..."></math-field>
-<div class="symtabs" id="tabs">
-<button class="active" data-group="basic">Cơ bản</button><button data-group="sets">Tập hợp</button>
-<button data-group="equations">Phương trình</button><button data-group="geometry">Hình học – Vectơ</button>
-<button data-group="stats">Tổ hợp – Xác suất</button><button data-group="greek">Ký hiệu</button>
-</div>
-<div id="symbolGrid" class="symbols"></div>
-<div class="row" style="margin-top:10px">
-<select id="target"><option value="problem">Chèn vào đề bài</option><option value="work" selected>Chèn vào bài làm</option></select>
-<button id="insertMath" type="button">Chèn công thức vào ô đã chọn</button>
-<button id="clearMath" class="secondary" type="button">Xóa công thức</button>
-</div>
-<label>Xem trước công thức</label><div id="preview">Chưa có công thức.</div>
+  <strong>Trình soạn thảo công thức toán học</strong>
+  <div class="hint">Nhập trực tiếp hoặc chọn mẫu cấu trúc. Công thức được chèn dưới dạng LaTeX tương thích MathJax/MathType.</div>
+  <math-field id="mathEditor" virtual-keyboard-mode="manual" smart-mode="true" placeholder="Nhập công thức tại đây..."></math-field>
+  <div class="symtabs" id="tabs">
+    <button type="button" class="active" data-group="basic">Cơ bản</button>
+    <button type="button" data-group="sets">Tập hợp</button>
+    <button type="button" data-group="equations">Phương trình</button>
+    <button type="button" data-group="geometry">Hình học – Vectơ</button>
+    <button type="button" data-group="stats">Tổ hợp – Xác suất</button>
+    <button type="button" data-group="greek">Ký hiệu</button>
+  </div>
+  <div id="symbolGrid" class="symbols"></div>
+  <div class="row" style="margin-top:10px">
+    <select id="target">
+      <option value="problem">Chèn vào đề bài</option>
+      <option value="work" selected>Chèn vào bài làm</option>
+    </select>
+    <button id="insertMath" type="button">Chèn công thức vào ô đã chọn</button>
+    <button id="clearMath" class="secondary" type="button">Xóa công thức</button>
+  </div>
+  <label>Xem trước công thức</label>
+  <div id="preview">Chưa có công thức.</div>
 </section>
 
 <div class="actions">
-<button id="errorBtn" class="danger" type="button">Chỉ ra lỗi sai</button>
-<button id="teachBtn" type="button">Giảng từ mất gốc</button>
+  <button id="errorBtn" class="danger" type="button">Chỉ ra lỗi sai</button>
+  <button id="hintBtn" class="teal" type="button">Gợi ý từng bước</button>
+  <button id="teachBtn" type="button">Giảng từ mất gốc</button>
 </div>
 <div id="result" aria-live="polite"></div>
+
+<section class="panel">
+  <h2>Tạo đề luyện tập theo chuyên đề GDPT 2018</h2>
+  <div class="hint">Bấm "Tạo câu hỏi luyện tập" để AI sinh đề mới (hoặc gõ trực tiếp đề mẫu bên dưới), sau đó bấm "Đưa đề này vào ô Đề bài".</div>
+  <div class="row" style="margin-top:8px">
+    <select id="difficulty">
+      <option value="Nhận biết - Thông hiểu">Mức độ: Nhận biết – Thông hiểu</option>
+      <option value="Vận dụng" selected>Mức độ: Vận dụng</option>
+      <option value="Vận dụng cao">Mức độ: Vận dụng cao</option>
+    </select>
+    <button id="genPracticeBtn" class="teal" type="button">Tạo câu hỏi luyện tập</button>
+    <button id="usePracticeBtn" class="success" type="button">Đưa đề này vào ô Đề bài</button>
+  </div>
+  <div id="practiceOutput" class="practice-box" contenteditable="true" style="display:none" title="Có thể chỉnh sửa trực tiếp nội dung đề tại đây trước khi đưa vào ô Đề bài"></div>
+  <div id="practiceStatus" class="hint" style="margin-top:6px"></div>
+</section>
+
+<section class="panel">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">Lịch sử làm bài gần đây</h2>
+    <button id="clearHistoryBtn" class="secondary" type="button" style="flex:0 0 auto">Xóa lịch sử</button>
+  </div>
+  <div id="historyList" class="history-list">
+    <div class="hint">Chưa có lượt hỏi nào được lưu.</div>
+  </div>
+</section>
+
 <footer>Thiết kế hỗ trợ dạy học Toán 10 · Tác giả: Nguyễn Anh Tuấn</footer>
 </main>
+
 <script src="./config.js"></script>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
+const HISTORY_KEY="gia_su_toan10_history_v1";
+const PRACTICE_KEY="gia_su_toan10_latest_practice_v1";
+let latestGeneratedProblem="";
+
 const groups={
-basic:[["Phân số","\\frac{a}{b}"],["Căn bậc hai","\\sqrt{x}"],["Căn bậc n","\\sqrt[n]{x}"],["Lũy thừa","x^{n}"],["Chỉ số","x_{1}"],["Giá trị tuyệt đối","\\left|x\\right|"],["Tổng","\\sum_{i=1}^{n}x_i"],["Khoảng","(a;b)"],["Đoạn","[a;b]"],["Vô cực","\\infty"],["Bất đẳng thức","a\\le b"],["Tích","a\\cdot b"]],
-sets:[["Thuộc","\\in"],["Không thuộc","\\notin"],["Tập con","\\subset"],["Hợp","\\cup"],["Giao","\\cap"],["Hiệu","\\setminus"],["Rỗng","\\varnothing"],["Tự nhiên","\\mathbb{N}"],["Nguyên","\\mathbb{Z}"],["Hữu tỉ","\\mathbb{Q}"],["Thực","\\mathbb{R}"],["Mọi","\\forall"],["Tồn tại","\\exists"]],
-equations:[["Hệ 2 PT","\\begin{cases}ax+by=c\\\\dx+ey=f\\end{cases}"],["Hệ BPT","\\begin{cases}a_1x+b_1y\\le c_1\\\\a_2x+b_2y\\ge c_2\\end{cases}"],["Delta","\\Delta=b^2-4ac"],["Nghiệm","x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}"],["Phương trình","ax^2+bx+c=0"],["Bất phương trình","ax+b>0"],["Hàm số","y=f(x)"],["Hợp hàm","(f\\circ g)(x)"]],
-geometry:[["Vectơ","\\overrightarrow{AB}"],["Vectơ a","\\vec{a}"],["Độ dài","\\left|\\overrightarrow{AB}\\right|"],["Tích vô hướng","\\vec{a}\\cdot\\vec{b}"],["Góc","\\widehat{ABC}"],["Tam giác","\\triangle ABC"],["Vuông góc","\\perp"],["Song song","\\parallel"],["Sin","\\sin\\alpha"],["Cos","\\cos\\alpha"],["Tọa độ","M(x;y)"],["Khoảng cách","AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}"]],
-stats:[["Giai thừa","n!"],["Chỉnh hợp","A_n^k"],["Tổ hợp","C_n^k"],["Xác suất","P(A)=\\frac{n(A)}{n(\\Omega)}"],["Trung bình","\\overline{x}"],["Phương sai","s^2"],["Độ lệch chuẩn","s=\\sqrt{s^2}"],["Tổng sigma","\\sum_{i=1}^n x_i"]],
-greek:[["Alpha","\\alpha"],["Beta","\\beta"],["Gamma","\\gamma"],["Theta","\\theta"],["Pi","\\pi"],["Lambda","\\lambda"],["Omega","\\Omega"],["Tương đương","\\Leftrightarrow"],["Suy ra","\\Rightarrow"],["Khác","\\ne"],["Xấp xỉ","\\approx"],["Delta","\\Delta"]]
+  basic:[["Phân số","\\frac{a}{b}"],["Căn bậc hai","\\sqrt{x}"],["Căn bậc n","\\sqrt[n]{x}"],["Lũy thừa","x^{n}"],["Chỉ số","x_{1}"],["Giá trị tuyệt đối","\\left|x\\right|"],["Tổng","\\sum_{i=1}^{n}x_i"],["Khoảng","(a;b)"],["Đoạn","[a;b]"],["Vô cực","\\infty"],["Bất đẳng thức","a\\le b"],["Tích","a\\cdot b"]],
+  sets:[["Thuộc","\\in"],["Không thuộc","\\notin"],["Tập con","\\subset"],["Hợp","\\cup"],["Giao","\\cap"],["Hiệu","\\setminus"],["Rỗng","\\varnothing"],["Tự nhiên","\\mathbb{N}"],["Nguyên","\\mathbb{Z}"],["Hữu tỉ","\\mathbb{Q}"],["Thực","\\mathbb{R}"],["Mọi","\\forall"],["Tồn tại","\\exists"]],
+  equations:[["Hệ 2 PT","\\begin{cases}ax+by=c\\\\dx+ey=f\\end{cases}"],["Hệ BPT","\\begin{cases}a_1x+b_1y\\le c_1\\\\a_2x+b_2y\\ge c_2\\end{cases}"],["Delta","\\Delta=b^2-4ac"],["Nghiệm","x=\\frac{-b\\pm\\sqrt{\\Delta}}{2a}"],["Phương trình","ax^2+bx+c=0"],["Bất phương trình","ax+b>0"],["Hàm số","y=f(x)"],["Hợp hàm","(f\\circ g)(x)"]],
+  geometry:[["Vectơ","\\overrightarrow{AB}"],["Vectơ a","\\vec{a}"],["Độ dài","\\left|\\overrightarrow{AB}\\right|"],["Tích vô hướng","\\vec{a}\\cdot\\vec{b}"],["Góc","\\widehat{ABC}"],["Tam giác","\\triangle ABC"],["Vuông góc","\\perp"],["Song song","\\parallel"],["Sin","\\sin\\alpha"],["Cos","\\cos\\alpha"],["Tọa độ","M(x;y)"],["Khoảng cách","AB=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}"]],
+  stats:[["Giai thừa","n!"],["Chỉnh hợp","A_n^k"],["Tổ hợp","C_n^k"],["Xác suất","P(A)=\\frac{n(A)}{n(\\Omega)}"],["Trung bình","\\overline{x}"],["Phương sai","s^2"],["Độ lệch chuẩn","s=\\sqrt{s^2}"],["Tổng sigma","\\sum_{i=1}^n x_i"]],
+  greek:[["Alpha","\\alpha"],["Beta","\\beta"],["Gamma","\\gamma"],["Theta","\\theta"],["Pi","\\pi"],["Lambda","\\lambda"],["Omega","\\Omega"],["Tương đương","\\Leftrightarrow"],["Suy ra","\\Rightarrow"],["Khác","\\ne"],["Xấp xỉ","\\approx"],["Delta","\\Delta"]]
 };
+
 let activeGroup="basic";
-function renderSymbols(){const grid=$("symbolGrid");grid.replaceChildren();groups[activeGroup].forEach(([name,latex])=>{const b=document.createElement("button");b.type="button";b.title=name;b.textContent=name;b.addEventListener("click",()=>{const mf=$("mathEditor");mf.insert(latex);mf.focus();renderPreview()});grid.appendChild(b)})}
-$("tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-group]");if(!b)return;activeGroup=b.dataset.group;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("active",x===b));renderSymbols()});
-function renderPreview(){const latex=$("mathEditor").getValue("latex")||"";$("preview").textContent=latex?`\\(${latex}\\)`:"Chưa có công thức.";if(window.MathJax?.typesetPromise)MathJax.typesetPromise([$("preview")]).catch(()=>{})}
+
+function renderSymbols(){
+  const grid=$("symbolGrid");
+  grid.replaceChildren();
+  groups[activeGroup].forEach(([name,latex])=>{
+    const b=document.createElement("button");
+    b.type="button";
+    b.title=name;
+    b.textContent=name;
+    b.addEventListener("click",()=>{
+      const mf=$("mathEditor");
+      if(typeof mf.insert==="function")mf.insert(latex);
+      else mf.value=(mf.value||"")+latex;
+      mf.focus();
+      renderPreview();
+    });
+    grid.appendChild(b);
+  });
+}
+
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-group]");
+  if(!b)return;
+  activeGroup=b.dataset.group;
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("active",x===b));
+  renderSymbols();
+});
+
+async function typeset(el){
+  if(window.MathJax?.typesetPromise){
+    try{await window.MathJax.typesetPromise([el]);}catch{}
+  }
+}
+
+function getEditorLatex(){
+  const mf=$("mathEditor");
+  if(typeof mf.getValue==="function")return (mf.getValue("latex")||"").trim();
+  return (mf.value||"").trim();
+}
+
+function renderPreview(){
+  const latex=getEditorLatex();
+  $("preview").textContent=latex?`\\(${latex}\\)`:"Chưa có công thức.";
+  typeset($("preview"));
+}
+
 $("mathEditor").addEventListener("input",renderPreview);
-$("insertMath").addEventListener("click",()=>{const latex=$("mathEditor").getValue("latex").trim();if(!latex){showStatus("Chưa có công thức để chèn.","err");return}const ta=$( $("target").value );const start=ta.selectionStart??ta.value.length,end=ta.selectionEnd??ta.value.length;const insertion=`\\(${latex}\\)`;ta.setRangeText(insertion,start,end,"end");ta.focus()});
-$("clearMath").addEventListener("click",()=>{$("mathEditor").setValue("");renderPreview()});
-function showStatus(msg,type=""){const el=$("status");el.className="status "+type;el.textContent=msg}
-function workerBase(){let u=$("workerUrl").value.trim()||window.GIA_SU_CONFIG?.WORKER_URL||"";return u.replace(/\/+$/,"")}
-const savedUrl=localStorage.getItem("gia_su_worker_url");if(savedUrl)$("workerUrl").value=savedUrl;else if(window.GIA_SU_CONFIG?.WORKER_URL)$("workerUrl").value=window.GIA_SU_CONFIG.WORKER_URL;
+$("insertMath").addEventListener("click",()=>{
+  const latex=getEditorLatex();
+  if(!latex){showStatus("Chưa có công thức để chèn.","err");return;}
+  const ta=$($("target").value);
+  const start=ta.selectionStart??ta.value.length;
+  const end=ta.selectionEnd??ta.value.length;
+  const insertion=`\\(${latex}\\)`;
+  ta.setRangeText(insertion,start,end,"end");
+  ta.focus();
+});
+$("clearMath").addEventListener("click",()=>{
+  const mf=$("mathEditor");
+  if(typeof mf.setValue==="function")mf.setValue("");
+  else mf.value="";
+  renderPreview();
+});
+
+function showStatus(msg,type=""){
+  const el=$("status");
+  el.className="status "+type;
+  el.textContent=msg;
+}
+
+function workerBase(){
+  const u=$("workerUrl").value.trim()||window.GIA_SU_CONFIG?.WORKER_URL||"";
+  return u.replace(/\/+$/,"");
+}
+
+const savedUrl=localStorage.getItem("gia_su_worker_url");
+if(savedUrl)$("workerUrl").value=savedUrl;
+else if(window.GIA_SU_CONFIG?.WORKER_URL)$("workerUrl").value=window.GIA_SU_CONFIG.WORKER_URL;
 $("workerUrl").addEventListener("change",()=>localStorage.setItem("gia_su_worker_url",$("workerUrl").value.trim()));
-function explainError(data,status){const code=data?.code||data?.error?.code||"UNKNOWN";const detail=data?.detail||data?.error?.message||data?.message||"Không có chi tiết từ máy chủ.";
-const tips={CONFIG_MISSING:"Máy chủ chưa cấu hình GEMINI_API_KEY. Thầy/cô kiểm tra Worker Secrets.",INVALID_KEY:"Gemini API Key sai hoặc đã bị thu hồi. Tạo khóa mới trong Google AI Studio rồi cập nhật Worker Secret.",PERMISSION_DENIED:"Khóa chưa có quyền gọi Gemini API hoặc API chưa được bật.",MODEL_NOT_FOUND:"Tên model không tồn tại/không được hỗ trợ. Kiểm tra biến GEMINI_MODEL trong Worker.",QUOTA_EXCEEDED:"Đã hết hạn mức hoặc vượt tốc độ gọi. Kiểm tra quota, giảm số lượt gọi hoặc chờ hạn mức hồi phục.",RATE_LIMITED:"Ứng dụng đang nhận quá nhiều yêu cầu. Hãy chờ một chút rồi thử lại.",TIMEOUT:"Gemini phản hồi quá lâu. Kiểm tra mạng và thử lại.",NETWORK:"Không kết nối được máy chủ. Kiểm tra Internet, URL Worker và cấu hình CORS.",BAD_REQUEST:"Dữ liệu gửi lên chưa hợp lệ."};
-return `Mã lỗi: ${code} (HTTP ${status||"?"}). ${tips[code]||"Không xác định được nguyên nhân cụ thể."}\nChi tiết kỹ thuật: ${detail}`;}
-async function requestAPI(path,body=null){const base=workerBase();if(!base)throw new Error("Chưa nhập địa chỉ Cloudflare Worker. Xem README trong gói triển khai.");let last;
-for(let attempt=0;attempt<3;attempt++){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),55000);try{const r=await fetch(base+path,{method:body?"POST":"GET",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined,signal:controller.signal,cache:"no-store"});let data={};const raw=await r.text();try{data=raw?JSON.parse(raw):{}}catch{data={detail:raw.slice(0,500)}}if(!r.ok){const e=new Error(explainError(data,r.status));e.status=r.status;e.code=data.code;throw e}return data}catch(e){last=e;if(e.name==="AbortError")last=new Error(explainError({code:"TIMEOUT",detail:"Quá 55 giây."},0));if(attempt<2&&(!e.status||e.status===429||e.status>=500)){await new Promise(res=>setTimeout(res,700*Math.pow(2,attempt)));continue}throw last}finally{clearTimeout(timer)}}throw last}
-$("checkBtn").addEventListener("click",async()=>{const b=$("checkBtn");b.disabled=true;showStatus("Đang kiểm tra máy chủ AI…");try{const d=await requestAPI("/api/health");showStatus("Kết nối máy chủ thành công. "+(d.model?"Model: "+d.model:""),"ok")}catch(e){showStatus(e.message,"err")}finally{b.disabled=false}});
-function promptFor(mode){const topic=$("topic").value,problem=$("problem").value.trim(),work=$("work").value.trim();if(mode==="error")return `Bạn là gia sư Toán 10 theo CT GDPT 2018, kiên nhẫn và khuyến khích học sinh tự sửa. Chuyên đề: ${topic}\nĐề bài: ${problem}\nBài làm: ${work||"Học sinh chưa làm được"}\nHãy chỉ ra chính xác bước sai (nếu có), giải thích vì sao sai, nhắc kiến thức nền và đặt câu hỏi gợi mở. Không làm hộ toàn bộ, không đưa ngay đáp án cuối cùng. Nếu thiếu dữ kiện hãy hỏi lại. Dùng LaTeX chuẩn cho công thức.`;return `Bạn là gia sư Toán 10 theo CT GDPT 2018, chuyên hỗ trợ học sinh mất gốc. Chuyên đề: ${topic}\nĐề bài: ${problem}\nBài làm hiện có: ${work||"Chưa có"}\nHãy giảng ngắn gọn kiến thức nền, chia nhỏ bước đầu tiên, minh họa dễ hiểu rồi hỏi một câu để học sinh tiếp tục suy nghĩ. Không giải hết bài ngay. Dùng LaTeX chuẩn.`}
-async function run(mode){const problem=$("problem").value.trim();if(!problem){showStatus("Em cần nhập đề bài trước khi gửi AI.","err");$("problem").focus();return}
-const result=$("result"),buttons=[$("errorBtn"),$("teachBtn")];buttons.forEach(b=>b.disabled=true);result.style.display="block";result.textContent="Gia sư AI đang đọc đề và phân tích…";
-try{const data=await requestAPI("/api/chat",{prompt:promptFor(mode)});const answer=data.answer;if(!answer)throw new Error("Máy chủ trả về dữ liệu nhưng không có nội dung trả lời.");result.textContent=answer;if(window.MathJax?.typesetPromise)await MathJax.typesetPromise([result]);showStatus("AI đã trả lời thành công.","ok")}
-catch(e){result.textContent="Không thể nhận câu trả lời từ AI.\n"+e.message;showStatus(e.message,"err")}
-finally{buttons.forEach(b=>b.disabled=false)}}
-$("errorBtn").addEventListener("click",()=>run("error"));$("teachBtn").addEventListener("click",()=>run("basic"));
+
+function explainError(data,status){
+  const code=data?.code||data?.error?.code||"UNKNOWN";
+  const detail=data?.detail||data?.error?.message||data?.message||"Không có chi tiết từ máy chủ.";
+  const tips={
+    CONFIG_MISSING:"Máy chủ chưa cấu hình GEMINI_API_KEY. Thầy/cô kiểm tra Worker Secrets.",
+    INVALID_KEY:"Gemini API Key sai hoặc đã bị thu hồi. Tạo khóa mới trong Google AI Studio rồi cập nhật Worker Secret.",
+    PERMISSION_DENIED:"Khóa chưa có quyền gọi Gemini API hoặc API chưa được bật.",
+    MODEL_NOT_FOUND:"Tên model không tồn tại/không được hỗ trợ. Kiểm tra biến GEMINI_MODEL trong Worker.",
+    QUOTA_EXCEEDED:"Đã hết hạn mức hoặc vượt tốc độ gọi. Kiểm tra quota, giảm số lượt gọi hoặc chờ hạn mức hồi phục.",
+    RATE_LIMITED:"Ứng dụng đang nhận quá nhiều yêu cầu. Hãy chờ một chút rồi thử lại.",
+    TIMEOUT:"Gemini phản hồi quá lâu. Kiểm tra mạng và thử lại.",
+    NETWORK:"Không kết nối được máy chủ. Kiểm tra Internet, URL Worker và cấu hình CORS.",
+    BAD_REQUEST:"Dữ liệu gửi lên chưa hợp lệ."
+  };
+  return `Mã lỗi: ${code} (HTTP ${status||"?"}). ${tips[code]||"Không xác định được nguyên nhân cụ thể."}\nChi tiết kỹ thuật: ${detail}`;
+}
+
+async function requestAPI(path,body=null){
+  const base=workerBase();
+  if(!base)throw new Error("Chưa nhập địa chỉ Cloudflare Worker.");
+  let last;
+  for(let attempt=0;attempt<3;attempt++){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),55000);
+    try{
+      const r=await fetch(base+path,{
+        method:body?"POST":"GET",
+        headers:body?{"Content-Type":"application/json"}:{},
+        body:body?JSON.stringify(body):undefined,
+        signal:controller.signal,
+        cache:"no-store"
+      });
+      let data={};
+      const raw=await r.text();
+      try{data=raw?JSON.parse(raw):{};}catch{data={detail:raw.slice(0,500)};}
+      if(!r.ok){
+        const e=new Error(explainError(data,r.status));
+        e.status=r.status;
+        e.code=data.code;
+        throw e;
+      }
+      return data;
+    }catch(e){
+      last=e;
+      if(e.name==="AbortError")last=new Error(explainError({code:"TIMEOUT",detail:"Quá 55 giây."},0));
+      if(attempt<2&&(!e.status||e.status===429||e.status>=500)){
+        await new Promise(res=>setTimeout(res,700*Math.pow(2,attempt)));
+        continue;
+      }
+      throw last;
+    }finally{
+      clearTimeout(timer);
+    }
+  }
+  throw last;
+}
+
+$("checkBtn").addEventListener("click",async()=>{
+  const b=$("checkBtn");
+  b.disabled=true;
+  showStatus("Đang kiểm tra máy chủ AI…");
+  try{
+    const d=await requestAPI("/api/health");
+    showStatus("Kết nối máy chủ thành công."+(d.model?" Model: "+d.model:""),"ok");
+  }catch(e){
+    showStatus(e.message,"err");
+  }finally{
+    b.disabled=false;
+  }
+});
+
+function promptFor(mode){
+  const topic=$("topic").value;
+  const problem=$("problem").value.trim();
+  const work=$("work").value.trim();
+  if(mode==="error"){
+    return `Bạn là gia sư Toán 10 theo CT GDPT 2018, kiên nhẫn và khuyến khích học sinh tự sửa.
+Chuyên đề: ${topic}
+Đề bài: ${problem}
+Bài làm: ${work||"Học sinh chưa làm được"}
+Hãy chỉ ra chính xác bước sai (nếu có), giải thích vì sao sai, nhắc kiến thức nền và đặt câu hỏi gợi mở. Không làm hộ toàn bộ, không đưa ngay đáp án cuối cùng. Nếu thiếu dữ kiện hãy hỏi lại. Dùng LaTeX chuẩn với \\(...\\) hoặc $$...$$.`;
+  }
+  if(mode==="hint"){
+    return `Bạn là gia sư Toán 10 theo CT GDPT 2018.
+Chuyên đề: ${topic}
+Đề bài: ${problem}
+Bài làm hiện tại: ${work||"Chưa làm"}
+Hãy chia bài toán thành 3 bước gợi ý ngắn gọn (từ định hướng -> công thức/điều kiện -> bước tiếp theo cần làm), KHÔNG giải hết bài và KHÔNG nêu đáp số cuối cùng. Kết thúc bằng một câu hỏi ngắn để học sinh tự thực hiện bước tiếp theo. Dùng LaTeX chuẩn với \\(...\\) hoặc $$...$$.`;
+  }
+  return `Bạn là gia sư Toán 10 theo CT GDPT 2018, chuyên hỗ trợ học sinh mất gốc.
+Chuyên đề: ${topic}
+Đề bài: ${problem}
+Bài làm hiện có: ${work||"Chưa có"}
+Hãy giảng ngắn gọn kiến thức nền, chia nhỏ bước đầu tiên, minh họa dễ hiểu rồi hỏi một câu để học sinh tiếp tục suy nghĩ. Không giải hết bài ngay. Dùng LaTeX chuẩn với \\(...\\) hoặc $$...$$.`;
+}
+
+function getHistory(){
+  try{
+    const parsed=JSON.parse(localStorage.getItem(HISTORY_KEY)||"[]");
+    return Array.isArray(parsed)?parsed:[];
+  }catch{
+    return [];
+  }
+}
+
+function saveHistoryEntry(entry){
+  const items=[entry,...getHistory()].slice(0,15);
+  localStorage.setItem(HISTORY_KEY,JSON.stringify(items));
+  renderHistory();
+}
+
+function renderHistory(){
+  const list=$("historyList");
+  const items=getHistory();
+  list.replaceChildren();
+  if(!items.length){
+    const div=document.createElement("div");
+    div.className="hint";
+    div.textContent="Chưa có lượt hỏi nào được lưu.";
+    list.appendChild(div);
+    return;
+  }
+  items.forEach(item=>{
+    const card=document.createElement("div");
+    card.className="history-item";
+
+    const left=document.createElement("div");
+    left.style.flex="1";
+
+    const meta=document.createElement("div");
+    meta.className="history-meta";
+    meta.textContent=`${item.time} · ${item.modeLabel} · ${item.topic}`;
+
+    const snippet=document.createElement("div");
+    snippet.className="history-snippet";
+    snippet.textContent="Đề: "+item.problem;
+
+    left.appendChild(meta);
+    left.appendChild(snippet);
+
+    const actions=document.createElement("div");
+    actions.className="history-actions";
+
+    const loadBtn=document.createElement("button");
+    loadBtn.type="button";
+    loadBtn.className="secondary";
+    loadBtn.textContent="Khôi phục";
+    loadBtn.addEventListener("click",()=>{
+      $("topic").value=item.topic;
+      $("problem").value=item.problem;
+      $("work").value=item.work||"";
+      $("result").style.display="block";
+      $("result").textContent=item.answer;
+      typeset($("result"));
+      $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+    });
+
+    actions.appendChild(loadBtn);
+    card.appendChild(left);
+    card.appendChild(actions);
+    list.appendChild(card);
+  });
+}
+
+$("clearHistoryBtn").addEventListener("click",()=>{
+  localStorage.removeItem(HISTORY_KEY);
+  renderHistory();
+});
+
+async function run(mode,modeLabel){
+  const problem=$("problem").value.trim();
+  if(!problem){
+    showStatus("Em cần nhập đề bài trước khi gửi AI.","err");
+    $("problem").focus();
+    return;
+  }
+  const result=$("result");
+  const buttons=[$("errorBtn"),$("hintBtn"),$("teachBtn")];
+  buttons.forEach(b=>b.disabled=true);
+  result.style.display="block";
+  result.textContent="Gia sư AI đang đọc đề và phân tích…";
+  try{
+    const data=await requestAPI("/api/chat",{prompt:promptFor(mode)});
+    const answer=data.answer;
+    if(!answer)throw new Error("Máy chủ trả về dữ liệu nhưng không có nội dung trả lời.");
+    result.textContent=answer;
+    await typeset(result);
+    showStatus("AI đã trả lời thành công.","ok");
+    saveHistoryEntry({
+      time:new Date().toLocaleString("vi-VN"),
+      modeLabel,
+      topic:$("topic").value,
+      problem,
+      work:$("work").value.trim(),
+      answer
+    });
+  }catch(e){
+    result.textContent="Không thể nhận câu trả lời từ AI.\n"+e.message;
+    showStatus(e.message,"err");
+  }finally{
+    buttons.forEach(b=>b.disabled=false);
+  }
+}
+
+$("errorBtn").addEventListener("click",()=>run("error","Chỉ ra lỗi sai"));
+$("hintBtn").addEventListener("click",()=>run("hint","Gợi ý từng bước"));
+$("teachBtn").addEventListener("click",()=>run("basic","Giảng từ mất gốc"));
+
+const savedPractice=localStorage.getItem(PRACTICE_KEY);
+if(savedPractice){
+  latestGeneratedProblem=savedPractice;
+  $("practiceOutput").style.display="block";
+  $("practiceOutput").textContent=savedPractice;
+  typeset($("practiceOutput"));
+}
+
+$("practiceOutput").addEventListener("input",()=>{
+  const edited=$("practiceOutput").innerText.trim();
+  latestGeneratedProblem=edited;
+  localStorage.setItem(PRACTICE_KEY,edited);
+});
+
+$("genPracticeBtn").addEventListener("click",async()=>{
+  const btn=$("genPracticeBtn");
+  const out=$("practiceOutput");
+  const pStatus=$("practiceStatus");
+  btn.disabled=true;
+  out.style.display="block";
+  out.textContent="Đang tạo câu hỏi luyện tập theo CT GDPT 2018…";
+  pStatus.textContent="";
+
+  const topic=$("topic").value;
+  const level=$("difficulty").value;
+  const prompt=`Hãy tạo 1 câu hỏi tự luận ngắn gọn môn Toán lớp 10 theo chương trình GDPT 2018.
+Chuyên đề: ${topic}
+Mức độ: ${level}
+Yêu cầu: Chỉ nêu đề bài rõ ràng, dùng ký hiệu toán học chuẩn LaTeX với \\(...\\) hoặc $$...$$, KHÔNG kèm lời giải hay đáp án ở cuối.`;
+
+  try{
+    const data=await requestAPI("/api/chat",{prompt});
+    const text=(data.answer||"").trim();
+    if(!text)throw new Error("Không nhận được nội dung đề bài từ máy chủ.");
+    latestGeneratedProblem=text;
+    localStorage.setItem(PRACTICE_KEY,text);
+    out.textContent=text;
+    await typeset(out);
+    pStatus.textContent='Đã tạo xong đề luyện tập. Bấm "Đưa đề này vào ô Đề bài" để bắt đầu làm bài.';
+    showStatus("Đã tạo câu hỏi luyện tập mới.","ok");
+  }catch(e){
+    latestGeneratedProblem="";
+    out.textContent="Không thể tạo đề luyện tập.\n"+e.message;
+    pStatus.textContent="Chưa tạo được đề mới. Kiểm tra kết nối Worker hoặc thử bấm tạo lại.";
+    showStatus(e.message,"err");
+  }finally{
+    btn.disabled=false;
+  }
+});
+
+$("usePracticeBtn").addEventListener("click",()=>{
+  const out=$("practiceOutput");
+  const pStatus=$("practiceStatus");
+  const content=(latestGeneratedProblem || out.innerText || "").trim();
+  if(!content || content.startsWith("Đang tạo câu hỏi") || content.startsWith("Không thể tạo đề")){
+    pStatus.textContent='Chưa có đề luyện tập hợp lệ. Hãy bấm "Tạo câu hỏi luyện tập" trước.';
+    showStatus("Chưa có đề luyện tập để đưa vào ô Đề bài.","err");
+    $("genPracticeBtn").focus();
+    return;
+  }
+  const problemEl=$("problem");
+  problemEl.value=content;
+  $("work").value="";
+  pStatus.textContent="Đã chuyển đề vào ô Đề bài ở phía trên.";
+  showStatus("Đã đưa câu hỏi luyện tập vào ô Đề bài.","ok");
+  problemEl.scrollIntoView({behavior:"smooth",block:"center"});
+  problemEl.focus();
+});
+
 renderSymbols();
+renderHistory();
 </script>
-</body></html>
+</body>
+</html>
